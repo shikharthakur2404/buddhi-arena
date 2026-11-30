@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BUDDHI ARENA // Cognitive & Vedic Strategy Suite</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-header">
+      <div class="brand">
+        <span class="brand-tag">SYS.BUDDHI // COGNITIVE STRATEGY &amp; CLASSICAL PHILOSOPHY</span>
+        <h1>BUDDHI ARENA</h1>
+      </div>
+      <div class="hud-metrics" id="global-metrics">
+        <div class="metric-pill">
+          <span class="metric-label">VIVEKA (DISCERNMENT)</span>
+          <span class="metric-value" id="stat-viveka">0</span>
+        </div>
+        <div class="metric-pill">
+          <span class="metric-label">STHITAPRAJNA (FOCUS)</span>
+          <span class="metric-value" id="stat-focus">0</span>
+        </div>
+        <div class="metric-pill">
+          <span class="metric-label">SESSIONS</span>
+          <span class="metric-value" id="stat-sessions">0</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-btn active" data-tab="ashtavadhanam">01 // ASHTAVADHANAM</button>
+      <button class="nav-btn" data-tab="maya">02 // MAYA (RIG-DETECT)</button>
+      <button class="nav-btn" data-tab="karma">03 // KARMA (CAUSAL)</button>
+      <button class="nav-btn" data-tab="chaturanga">04 // CHATURANGA (NITI)</button>
+      <button class="nav-btn accent-tab" data-tab="downloads">05 // MIND DOWNLOADS</button>
+    </nav>
+
+    <main class="arena-main">
+      <!-- 01: ASHTAVADHANAM -->
+      <section id="tab-ashtavadhanam" class="game-panel active">
+        <div class="panel-header">
+          <div>
+            <h2>ASHTAVADHANAM // Multi-Thread Focus &amp; Distraction Firewall</h2>
+            <p class="subtitle">Maintain arithmetic + 2-Back working memory while ignoring high-salience bait alerts.</p>
+          </div>
+          <div class="controls-row">
+            <button id="ash-start-btn" class="btn-primary">INITIATE 60s DRILL</button>
+          </div>
+        </div>
+
+        <div class="telemetry-bar">
+          <div>TIME: <span id="ash-time">60</span>s</div>
+          <div>SCORE: <span id="ash-score">0</span></div>
+          <div>EQUANIMITY: <span id="ash-equanimity">100</span>%</div>
+          <div>BAIT IGNORED: <span id="ash-ignored">0</span></div>
+        </div>
+
+        <div class="ash-grid">
+          <div class="thread-card">
+            <div class="thread-title">THREAD A // ARITHMETIC GATE</div>
+            <div class="thread-body">
+              <div class="prompt-big" id="ash-math-q">-- + -- = ?</div>
+              <div class="btn-grid" id="ash-math-opts"></div>
+            </div>
+          </div>
+
+          <div class="thread-card">
+            <div class="thread-title">THREAD B // 2-BACK MEMORY</div>
+            <div class="thread-body">
+              <div class="nback-symbol" id="ash-nback-sym">◆</div>
+              <div class="nback-meta">Step: <span id="ash-nback-step">0</span> (Match 2 steps ago)</div>
+              <div class="controls-row">
+                <button id="ash-nback-match" class="btn-secondary" disabled>MATCH (2-BACK)</button>
+                <button id="ash-nback-next" class="btn-ghost" disabled>NEXT STEP</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="thread-card trap-zone">
+            <div class="thread-title">THREAD C // VIKSHEPA FIREWALL</div>
+            <div class="thread-body" id="ash-bait-zone">
+              <div class="idle-msg">Sensory noise channel standby. Do NOT click urgent bait.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02: MAYA -->
+      <section id="tab-maya" class="game-panel">
+        <div class="panel-header">
+          <div>
+            <h2>MAYA // Asymmetric Rig-Detection (Probability &amp; Bias)</h2>
+            <p class="subtitle">Detect whether the dice are Fair, Loaded High, Loaded Low, or Anti-Player. Call the bias or execute a Strategic Exit.</p>
+          </div>
+          <div class="controls-row">
+            <button id="maya-new-btn" class="btn-primary">NEW MATCH</button>
+          </div>
+        </div>
+
+        <div class="telemetry-bar">
+          <div>ROUND: <span id="maya-round">1</span>/15</div>
+          <div>PRANA (CAPITAL): <span id="maya-capital">100</span></div>
+          <div>LAST ROLL: <span id="maya-last-roll">--</span></div>
+          <div>ANOMALY INDEX: <span id="maya-anomaly">0.00</span></div>
+        </div>
+
+        <div class="maya-layout">
+          <div class="thread-card">
+            <div class="thread-title">WAGER &amp; OBSERVATION</div>
+            <div class="maya-bet-group">
+              <label>Bet Size:</label>
+              <div class="controls-row">
+                <button class="btn-chip active" data-bet="10">10</button>
+                <button class="btn-chip" data-bet="25">25</button>
+                <button class="btn-chip" data-bet="50">50</button>
+              </div>
+              <label>Prediction (2d6 Sum):</label>
+              <div class="controls-row">
+                <button class="btn-secondary maya-play-btn" data-dir="low">LOW (2-6)</button>
+                <button class="btn-secondary maya-play-btn" data-dir="mid">MID (7)</button>
+                <button class="btn-secondary maya-play-btn" data-dir="high">HIGH (8-12)</button>
+              </div>
+            </div>
+            <div class="maya-log" id="maya-log">Match initialized. Observe distribution before committing heavy capital.</div>
+          </div>
+
+          <div class="thread-card">
+            <div class="thread-title">TELEMETRY // DIE FACE FREQUENCY (1-6)</div>
+            <div class="histogram" id="maya-histogram"></div>
+            <div class="thread-title" style="margin-top: 1rem;">VIVEKA INTERVENTION</div>
+            <div class="controls-row wrap">
+              <button class="btn-warn maya-accuse-btn" data-profile="fair">CALL: FAIR</button>
+              <button class="btn-warn maya-accuse-btn" data-profile="high">CALL: LOADED HIGH</button>
+              <button class="btn-warn maya-accuse-btn" data-profile="low">CALL: LOADED LOW</button>
+              <button class="btn-warn maya-accuse-btn" data-profile="anti">CALL: ANTI-PLAYER</button>
+              <button class="btn-primary" id="maya-walk-btn">TYAGA (WALK AWAY)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03: KARMA -->
+      <section id="tab-karma" class="game-panel">
+        <div class="panel-header">
+          <div>
+            <h2>KARMA // Second-Order Consequence Grid</h2>
+            <p class="subtitle">12 Turns. Short-term shortcuts spawn delayed systemic debt cascades. Balance immediate score with structural discipline.</p>
+          </div>
+          <div class="controls-row">
+            <button id="karma-new-btn" class="btn-primary">RESET TIMELINE</button>
+          </div>
+        </div>
+
+        <div class="telemetry-bar">
+          <div>TURN: <span id="karma-turn">1</span>/12</div>
+          <div>ARTHA (SCORE): <span id="karma-artha">20</span></div>
+          <div>ACTIVE DOSHAS: <span id="karma-doshas">0</span></div>
+          <div>SHIELDED NODES: <span id="karma-shields">0</span></div>
+        </div>
+
+        <div class="karma-layout">
+          <div class="thread-card">
+            <div class="thread-title">5x5 CAUSAL FIELD (Click cell after choosing card)</div>
+            <div class="karma-grid" id="karma-grid"></div>
+          </div>
+          <div class="thread-card">
+            <div class="thread-title">ACTION CARDS (Select 1, then target a cell)</div>
+            <div class="karma-cards" id="karma-cards"></div>
+            <div class="maya-log" id="karma-log">Select an action card to deploy onto the causal field.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04: CHATURANGA -->
+      <section id="tab-chaturanga" class="game-panel">
+        <div class="panel-header">
+          <div>
+            <h2>CHATURANGA // 4-Limb Tactical Niti (6x6)</h2>
+            <p class="subtitle">Capture the Enemy Raja (♔) within 16 turns. Units: Ratha (Rook), Ashva (Knight), Gaja (2-Diag Jump), Padati (Pawn).</p>
+          </div>
+          <div class="controls-row">
+            <button id="chat-new-btn" class="btn-primary">NEW SKIRMISH</button>
+          </div>
+        </div>
+
+        <div class="telemetry-bar">
+          <div>TURN: <span id="chat-turn">1</span>/16</div>
+          <div>YOUR MATERIAL: <span id="chat-mat-p">0</span></div>
+          <div>ENEMY MATERIAL: <span id="chat-mat-e">0</span></div>
+          <div>STATUS: <span id="chat-status">YOUR MOVE</span></div>
+        </div>
+
+        <div class="chat-layout">
+          <div class="thread-card">
+            <div class="chat-board" id="chat-board"></div>
+          </div>
+          <div class="thread-card">
+            <div class="thread-title">UNIT DOCTRINE</div>
+            <ul class="doctrine-list">
+              <li><strong>♖ Ratha (Chariot):</strong> Slides orthogonally. High value (5).</li>
+              <li><strong>♘ Ashva (Cavalry):</strong> L-jump over pieces. Value (3).</li>
+              <li><strong>♗ Gaja (Elephant):</strong> Jumps exactly 2 squares diagonally (leaps over blockers). Value (3).</li>
+              <li><strong>♙ Padati (Infantry):</strong> Moves 1 step forward, captures 1 step diagonally forward. Value (1).</li>
+              <li><strong>♔ Raja (Sovereign):</strong> Moves 1 step any direction. Capture enemy ♔ to win.</li>
+            </ul>
+            <div class="maya-log" id="chat-log">Select your unit (cyan) to view legal tactical vectors.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05: MIND DOWNLOADS -->
+      <section id="tab-downloads" class="game-panel">
+        <div class="panel-header">
+          <div>
+            <h2>MIND DOWNLOADS // Cognitive &amp; Philosophical Mental Models</h2>
+            <p class="subtitle">Practical decision frameworks combining cognitive science with classical Indian strategic thought.</p>
+          </div>
+        </div>
+
+        <div class="downloads-grid">
+          <article class="protocol-card">
+            <div class="protocol-tag">PROTOCOL 01 // VIKSHEPA FIREWALL</div>
+            <h3>Attention Sovereignty</h3>
+            <p>Modern feeds monetize your amygdala via artificial urgency. Practice <strong>Pratyahara</strong> (deliberate sensory withdrawal): treat every unscheduled notification as adversarial <em>Maya</em> until verified.</p>
+            <div class="protocol-drill">Daily Drill: 60s Ashtavadhanam + 15m zero-input walk.</div>
+          </article>
+
+          <article class="protocol-card">
+            <div class="protocol-tag">PROTOCOL 02 // THE SHAKUNI TEST</div>
+            <h3>Rigged-System Detection</h3>
+            <p>In the Mahabharata, Yudhishthira's error wasn't bad luck—it was continuing to play inside an un-audited, rigged probability engine. Audit incentives before committing capital or identity.</p>
+            <div class="protocol-drill">Rule: If you cannot verify the RNG/incentive structure, execute <em>Tyaga</em> (walk away).</div>
+          </article>
+
+          <article class="protocol-card">
+            <div class="protocol-tag">PROTOCOL 03 // SECOND-ORDER KARMA</div>
+            <h3>Causal Horizon Extension</h3>
+            <p>Kali Yuga rewards hyper-short-term local optima (dopamine, clout, shortcuts) that inject latent <em>Dosha</em> (debt) into your future timeline. Always trace consequences 3 steps downstream.</p>
+            <div class="protocol-drill">Rule: Never optimize Turn N in a way that corrupts Turn N+5.</div>
+          </article>
+
+          <article class="protocol-card">
+            <div class="protocol-tag">PROTOCOL 04 // LILA &amp; STHITAPRAJNA</div>
+            <h3>Detached Execution</h3>
+            <p><em>Nishkama Karma</em> is not passivity; it is 100% tactical commitment with 0% emotional attachment to variance. Operate like a systems engineer debugging a live simulation.</p>
+            <div class="protocol-drill">Mantra: High agency in action, zero tilt in outcome.</div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="hud-footer">
+      Non-commercial cognitive strategy &amp; philosophy project • 100% client-side (localStorage only, zero cookies, zero tracking — GDPR-friendly) • For educational &amp; cognitive practice only, not medical advice.
+    </footer>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
